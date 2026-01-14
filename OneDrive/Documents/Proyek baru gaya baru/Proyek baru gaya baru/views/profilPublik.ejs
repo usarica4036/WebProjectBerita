@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profil Penulis - <%= profil.username %></title>
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; background-color: #ffffff; }
+        .container { max-width: 900px; margin: 50px auto; padding: 20px; }
+        
+        .header-profil {
+            display: flex;
+            align-items: center;
+            padding: 20px 30px; 
+            border-bottom: 1px solid #eeeeee;
+            background-color: #ffffff;
+        }
+
+       .back-button {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+       }
+
+       .back-icon {
+        width: 40px;
+        height: auto;
+        display: block;
+       }
+
+       .back-button h1 {
+        margin: 0;
+        padding: 0;
+        font-size: 28px;
+        line-height: 1;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+       }
+
+
+        /* Kartu Profil */
+        .profile-header {
+            background: #000;
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .avatar-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #8d9122;
+        }
+
+        .info h1 { margin: 0; font-size: 32px; display: flex; align-items: center; gap: 10px; }
+        .v-icon { width: 25px; height: 25px; }
+        .bio { color: #ccc; margin-top: 10px; font-style: italic; }
+        
+        /* Stats */
+        .stats-row { display: flex; gap: 20px; margin-top: 20px; }
+        .stat-item { background: #8d9122; padding: 5px 15px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+
+        /* Daftar Berita */
+        .news-section { margin-top: 40px; }
+        .news-section h2 { border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        .history-item:hover { border-color: #8d9122; background: #f9f9f9; }
+        .tag { background: #eee; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-profil">
+        <div class="back-button">
+            <a href="/" class="back-link">
+                <img src="/menu-icon/back.png" alt="Kembali" class="back-icon">
+            </a>
+            <h1>Profil</h1>
+        </div>
+    </div>
+    <section class="profile-header">
+      <div class="avatar-container">
+        <img src="<%= (profil && profil.foto) ? '/uploads/profil/' + profil.foto : 'https://ui-avatars.com/api/?name=' + profil.username %>" 
+         alt="Foto Profil" 
+         style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid #000;">
+        </div>
+        <div class="info">
+            <h1>
+                <%= profil.username %>
+                <% if (profil.is_verified == 1) { %>
+                    <img src="/icon/verified.png" class="v-icon">
+                <% } %>
+            </h1>
+            <p class="bio">"<%= profil.bio || 'Penulis ini belum membagikan bio.' %>"</p>
+            <div class="stats-row">
+                <div class="stat-item">Total Karya: <%= berita.length %></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <h2>Berita yang dipublikasikan</h2>
+        
+        <% if (berita.length > 0) { %>
+            <% berita.forEach(b => { %>
+                <a href="/baca/<%= b.id %>" class="history-item">
+                    <div>
+                        <span class="tag"><%= b.kategori %></span>
+                        <h4 style="margin: 10px 0 0 0;"><%= b.judul %></h4>
+                    </div>
+                    <div style="font-size: 20px;">➔</div>
+                </a>
+            <% }) %>
+        <% } else { %>
+            <p style="text-align: center; color: #888; margin-top: 30px;">Penulis belum memiliki berita yang dipublikasikan.</p>
+        <% } %>
+    </section>
+</div>
+
+</body>
+</html>

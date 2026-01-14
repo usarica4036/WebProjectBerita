@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Registrasi NewsPeppers</title>
+    </head>
+<body>
+    <style>
+        
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  background-image: url(images/123121.jpg);
+  background-size: cover;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  padding: 40px 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo1 {
+  padding: 10px 20px;
+  display: flex;
+  font-size: 15px;
+  align-items: center;
+  gap: 10px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 0px; 
+}
+
+.regist-wrapper {
+  background-color:  black;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.481);
+  width: 90%;
+  max-width: 400px;
+}
+
+.regist-form h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.regist-form p {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.regist-form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #e6f1ff;
+}
+
+.regist-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.regist-form button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background-color:  #8d9122;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.regist-form button:hover {
+  background-color: #8d9122;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #e6f1ff;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #a5be28;
+  cursor: pointer;
+}
+    </style>
+    <div class="wrapper">
+        <header>
+          
+        </header>
+
+    <main>
+        <div class="regist-wrapper">
+            <form action="/register" method="POST" class="regist-form">
+              <h1 style="font-family: 'Chirp';">Registrasi</h1>
+              <p>Ayo buat akun dan bergabung dengan kami!</p>
+
+              <label for="username">Buat username</label>
+              <input type="text" id="username" name="username" required>
+
+              <label for="email">Masukkan Email <span style="color: red;">*</span></label>
+              <input type="email" id="email" name="email" required>
+
+              <label for="password">Password <span style="color: red;">*</span></label>
+              <input type="password" id="password" name="password" required>
+
+              <label for="confirmPassword">Konfirmasi Password <span style="color: red;">*</span></label>
+              <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+              <div class="checkbox-wrapper">
+                <label><input type="checkbox" checked name="remember"> Ingat Saya </label>
+              </div>
+
+              <button type="submit">Submit</button>
+            </form>
+        </div>
+    </main>
+    </div>
+</body>
+</html>

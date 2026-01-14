@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ekonomi</title>
+    </head>
+<body>
+    <style>
+        .header-ekonomi {
+            display: flex;
+            align-items: center;
+    
+            padding: 20px 30px; 
+    
+    
+            border-bottom: 1px solid #eeeeee;
+            background-color: #ffffff;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+
+       .back-button {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+       }
+
+       .back-icon {
+        width: 40px;
+        height: auto;
+        display: block;
+       }
+
+       .back-button h1 {
+        margin: 0;
+        padding: 0;
+        font-size: 28px;
+        line-height: 1;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+       }
+
+       .carousel-container {
+        position: relative;
+        width: 80%;
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 60px;
+        display: flex;
+        align-items: center;
+        background-color: transparent;
+       }
+
+       .carousel {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 10px 0;
+       }
+
+       .carousel::-webkit-scrollbar {
+        display: none;
+       }
+
+       .carousel-card{
+        flex: 0 0 250px;
+        height: 180px;
+        background-color: #ffffff;
+        border-radius: 15px;
+        border-color: #333;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+       }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: 2px solid #000;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .prev { 
+            left: 0; 
+        } 
+        .next {
+             right: 0; 
+        }
+
+        .nav-btn img {
+            width: 20px;
+            height: auto;
+        }
+
+        /* Container untuk List Berita di bawah Carousel */
+    .news-sections {
+        width: 80%;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 30px 0 15px 0;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .news-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .news-item {
+        width: 100%;
+        padding: 15px 25px;
+        border: 2px solid #000;
+        border-radius: 12px;
+        background-color: #fff;
+        display: flex;
+        justify-content: space-between; /* Menendang teks ke kiri, panah ke kanan */
+        align-items: center; /* Menjaga semuanya lurus di tengah secara vertikal */
+        text-decoration: none;
+        color: #000;
+        margin-bottom: 12px;
+        transition: all 0.2s ease;
+    }
+
+    .news-item:hover {
+        background-color: #f5f5f5;
+    }
+
+    .news-info {
+        text-align: left; /* Memastikan teks rata kiri */
+        flex: 1; /* Mengambil ruang sisa agar panah tetap di ujung */
+    }
+
+    .news-info h4 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 4px;
+    }
+
+    .news-author-date {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .news-date {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .author-link {
+        color: #555;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .author-link:hover {
+        text-decoration: underline;
+        color: #000;
+    }
+
+    .news-arrow {
+        font-size: 18px;
+        font-weight: bold;
+        margin-left: 20px;
+    }
+
+    .header-ekonomi {
+        justify-content: space-between; 
+    }
+    .notification-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+    .switch input { 
+        opacity: 0; 
+        width: 0; 
+        height: 0; 
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 24px;
+    }
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px; width: 16px;
+        left: 4px; bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #333; }
+    input:checked + .slider:before { transform: translateX(26px); }
+    </style>
+    <div class="wrapper">
+        <header class="header-ekonomi">
+            <div class="back-button">
+                <a href="/" class="back-link">
+                    <img src="/menu-icon/back.png" alt="Kembali" class="back-icon">
+                </a>
+                <h1>Ekonomi</h1>
+            </div>
+            <div class="notification-wrapper">
+                <span>Ikuti halaman ini</span>
+                <label class="switch">
+                    <input type="checkbox" id="notifyToggle">
+                <span class="slider round"></span>
+                </label>
+            </div>
+        </header>
+        <div class="carousel-container">
+            <button class="nav-btn prev" id="prevBtn">
+                <img src="/menu-icon/prev.png" alt="Previous">
+            </button>
+            <div class="carousel" id="carousel">
+                <% if (daftarBeritaUtama && daftarBeritaUtama.length > 0) { %>
+                <% daftarBeritaUtama.forEach(berita => { %>
+            <div class="carousel-card" style="background-color: #222;">
+                <a href="<%= berita.link_berita || '#' %>" target="_blank" onclick="trackBaca('<%= berita.id %>')" style="text-decoration: none; color:white;">
+                <h3><%= berita.judul %></h3>
+                <span style="color: #ccc;"><%= berita.kategori %></span>
+                <p style="font-size: 12px; color: #aaa;">Oleh: <%= berita.username %></p>
+                
+                <% if (berita.link_berita) { %>
+                    <a href="<%= berita.link_berita %>" target="_blank" style="color: yellow; font-size: 12px; margin-top: 10px;">Baca Link</a>
+                <% } %>
+            </div>
+                <% }) %>
+                <% } else { %>
+                <p style="margin: auto; color: #666;">Belum ada berita utama Ekonomi.</p>
+                <% } %> 
+            </div>
+            <button class="nav-btn next" id="nextBtn">
+                <img src="/menu-icon/next.png" alt="Next">
+            </button>
+        </div>
+    <section class="news-sections">
+    <h2 class="section-title">Berita teratas</h2>
+    <div class="news-list">
+         <% if (daftarBeritaUtama && daftarBeritaUtama.length > 0) { %>
+            <% daftarBeritaUtama.forEach(berita => { %>
+                <div class="news-item" data-link="<%= berita.link_berita %>" data-id="<%= berita.id %>">
+                    <div class="news-info">
+                        <h4><%= berita.judul %></h4>
+                        <p class="news-author-date">
+                            Oleh: 
+                            <span class="author-link" data-username="<%= berita.username %>">
+                                <strong><%= berita.username %></strong>
+                            </span> 
+                            | <%= berita.tanggal ? berita.tanggal.toDateString() : '' %>
+                        </p>
+                    </div>
+                    <div class="news-arrow">➔</div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+
+    <h2 class="section-title">Berita Lainnya</h2>
+    <div class="news-list">
+        <% if (daftarBeritaBiasa && daftarBeritaBiasa.length > 0) { %>
+            <% daftarBeritaBiasa.forEach(berita => { %>
+                <div class="news-item" data-link="<%= berita.link_berita %>" data-id="<%= berita.id %>">
+                    <div class="news-info">
+                        <h4><%= berita.judul %></h4>
+                        <p class="news-author-date">
+                            Oleh: 
+                            <span class="author-link" data-username="<%= berita.username %>">
+                                <strong><%= berita.username %></strong>
+                            </span> 
+                            | <%= berita.tanggal ? berita.tanggal.toDateString() : '' %>
+                        </p>
+                    </div>
+                    <div class="news-arrow">➔</div>
+                </div>
+            <% }) %>
+        <% } %>
+        </div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script>
+    // --- LOGIKA CAROUSEL ---
+    const carousel = document.getElementById('carousel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    nextBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+
+    // --- LOGIKA NOTIFIKASI & PERSISTENCE ---
+    const notifyToggle = document.getElementById('notifyToggle');
+
+    // 1. Cek status tersimpan saat halaman dimuat
+    const isNotifyActive = localStorage.getItem('notifyActive');
+    if (isNotifyActive === 'true') {
+        notifyToggle.checked = true;
+    }
+
+    notifyToggle.addEventListener('change', function() {
+        if (this.checked) {
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    localStorage.setItem('notifyActive', 'true'); // Simpan status ON
+                    new Notification("Notifikasi Aktif!", {
+                        body: "Anda akan menerima berita Ekonomi terbaru langsung di perangkat ini.",
+                        icon: "/menu-icon/logo.png"
+                    });
+                } else {
+                    alert("Mohon izinkan notifikasi di pengaturan browser Anda.");
+                    this.checked = false;
+                    localStorage.setItem('notifyActive', 'false');
+                }
+            });
+        } else {
+            localStorage.setItem('notifyActive', 'false'); // Simpan status OFF
+        }
+    });
+
+    // --- LOGIKA SOCKET.IO ---
+    const socket = io("http://localhost:3000", { transports: ["websocket"] });
+
+    // --- CEK KONEKSI DI CONSOLE ---
+    socket.on("connect", () => {
+        console.log("Koneksi Berhasil! ID Socket:", socket.id);
+    });
+
+    socket.on("connect_error", (err) => {
+        console.error("Koneksi Gagal:", err.message);
+    });
+    
+   (function() {
+    const kunciHalaman = "notif_ekonomi";
+    const notifyToggle = document.getElementById('notifyToggle');
+
+    const statusSekarang = localStorage.getItem(kunciHalaman);
+    notifyToggle.checked = (statusSekarang === 'true');
+
+    notifyToggle.addEventListener('change', function() {
+        if (this.checked) {
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    localStorage.setItem(kunciHalaman, 'true');
+                    new Notification("Notifikasi Aktif!", {
+                        body: `Anda akan menerima berita dari kategori ini.`
+                    });
+                } else {
+                    this.checked = false;
+                    localStorage.setItem(kunciHalaman, 'false');
+                    alert("Izin notifikasi ditolak.");
+                }
+            });
+        } else {
+            localStorage.setItem(kunciHalaman, 'false');
+        }
+    });
+
+    socket.on('notifBeritaBaru', (data) => {
+        const statusKategoriBerita = localStorage.getItem('notif_' + data.kategori.toLowerCase());
+
+        if (Notification.permission === "granted" && statusKategoriBerita === 'true') {
+            new Notification("Berita " + data.kategori + " Baru!", {
+                body: data.judul,
+                icon: "/menu-icon/logo.png"
+            });
+        }
+    });
+})();
+
+        function trackBaca(idBerita) {
+    // Kita gunakan console.log untuk memastikan fungsi ini terpanggil
+    console.log("Mencoba mencatat berita ID:", idBerita);
+
+    fetch('/api/track-baca', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ berita_id: idBerita })
+    })
+    .then(res => res.json())
+    .then(data => console.log("Berhasil:", data))
+    .catch(err => console.error("Gagal mengirim ke database:", err));
+}
+
+// Logika Klik Kotak Berita
+document.querySelectorAll('.news-item').forEach(item => {
+    item.addEventListener('click', function() {
+        const link = this.getAttribute('data-link');
+        const id = this.getAttribute('data-id');
+        
+        if (link && link !== '#') {
+            trackBaca(id); // Jalankan fungsi track
+            window.open(link, '_blank'); // Buka link berita
+        }
+    });
+});
+
+// Logika Klik Nama Penulis (Agar tidak bentrok)
+document.querySelectorAll('.author-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.stopPropagation(); // STOP agar kotak berita tidak ikut terbuka
+        const username = this.getAttribute('data-username');
+        window.location.href = '/profil/' + username; // Pindah ke profil
+    });
+});
+    </script>
+</body>
+</html>

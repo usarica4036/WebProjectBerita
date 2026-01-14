@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Kelola Berita</title>
+    </head>
+<body>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            padding: 10px; 
+        }
+
+        .header-kelola{
+            display: flex;
+            align-items: center;
+            padding: 20px 30px; 
+            border-bottom: 1px solid #eeeeee;
+            background-color: #ffffff;
+        }
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+       }
+
+        .back-icon {
+            width: 40px;
+            height: auto;
+            display: block;
+        }
+
+        .back-button h1 {
+            margin: 0;
+            padding: 0;
+            font-size: 28px;
+            line-height: 1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .main-content { 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            padding-right: 50px;
+        }
+
+        .manage-box {
+            width: 80%; 
+            max-width: 1000px; 
+            border: 2px solid #000;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px auto;
+            background: white;
+        }
+
+        .manage-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .manage-table th, .manage-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-edit { 
+            color: blue; 
+            text-decoration: none; 
+            margin-right: 10px; 
+        }
+
+        .btn-hapus { 
+            color: red; 
+            background: none; 
+            border: none; cursor: 
+            pointer; 
+            font-family: inherit; 
+        }
+    </style>
+
+     <section class="manage-news">
+        <div class="header-kelola">
+           <div class="back-button">
+                <a href="/dashboard" class="back-link">
+                    <img src="/menu-icon/back.png" alt="Kembali" class="back-icon">
+                </a>
+                <h1>Kelola Berita</h1>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="manage-box">
+                <h3>Berita Utama</h3>
+                <table class="manage-table">
+                <thead>
+                <tr>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Jam Upload</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% beritaUtama.forEach(berita => { %>
+                <tr>
+                    <td><%= berita.judul %></td>
+                    <td><%= berita.kategori %></td>
+                    <td><%= new Date(berita.tanggal).toLocaleString('id-ID') %></td>
+                    <td>
+                        <a href="/edit-berita/<%= berita.id %>" class="btn-edit">Edit</a>
+                        <button onclick="hapusBerita('<%= berita.id %>')" class="btn-hapus">Hapus</button>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <div class="manage-box">
+         <h3>Berita Harian</h3>
+            <table class="manage-table">
+                <thead>
+                    <tr>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Jam Upload</th>
+                        <th>Aksi</th>
+                    </tr>
+                        </thead>
+                    <tbody>
+                        <% beritaBiasa.forEach(berita => { %>
+                        <tr>
+                            <td><%= berita.judul %></td>
+                            <td><%= berita.kategori %></td>
+                            <td><%= new Date(berita.tanggal).toLocaleString('id-ID') %></td>
+                            <td>
+                                <a href="/edit-berita/<%= berita.id %>" class="btn-edit">Edit</a>
+                                <button onclick="hapusBerita('<%= berita.id %>')" class="btn-hapus">Hapus</button>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function hapusBerita(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus berita ini?')) {
+            window.location.href = `/hapus-berita/${id}`;
+            }
+        }
+    </script>
+</body>
+</html>

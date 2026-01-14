@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title><%= berita.judul %></title>
+    <style>
+        .container { max-width: 800px; margin: 50px auto; font-family: 'Segoe UI', sans-serif; line-height: 1.8; }
+        .meta { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .konten-docx { background: #fff; padding: 20px; border-radius: 8px; }
+        /* Styling agar hasil convert Word tetap rapi */
+        .konten-docx p { margin-bottom: 1.5em; }
+        .konten-docx img { max-width: 100%; height: auto; border-radius: 5px; }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" style="text-decoration: none; color: blue;">← Kembali ke Beranda</a>
+        
+        <h1><%= berita.judul %></h1>
+        <div class="meta">
+            Kategori: <strong><%= berita.kategori %></strong> | 
+            Diposting: <%= berita.tanggal.toDateString() %>
+        </div>
+        <hr>
+
+        <div class="konten-docx">
+            <%- berita.isi_html %>
+        </div>
+    </div>
+</body>
+</html>

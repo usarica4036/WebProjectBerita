@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login NewsPeppers</title>
+    </head>
+<body>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            padding:75px 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo1 {
+            padding: 10px 20px;
+            display: flex;
+            font-size: 15px;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+
+        .login-wrapper {
+            background-color:black;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(138, 135, 135, 0.481);
+            width: 90%;
+            max-width: 400px;
+            border-color: black;
+            
+        }
+
+        .login-form h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .login-form p {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+/* Label dan input */
+        .login-form label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #e6f1ff;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+/* Link */
+        .pembungkus a {
+            width: max-content;
+            font-size: 13px;
+            display: block;
+            margin-top: 4px;
+            color: #f0f8ff;
+            text-decoration: none;
+        }
+
+        button a {
+            font-family: 'Chirp';
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 4px;
+            color: #f0f8ff;
+            text-decoration: none;
+        }
+
+        .login-form a:hover {
+            transition: 0.4s;
+        }
+
+/* Tombol */
+        .login-form button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #8d9122;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .login-form button:hover {
+            background-color:  #8d9122;
+        }
+    </style>
+
+    <div class="wrapper">
+        <header>
+            
+        </header>
+
+    <main>
+        <div class="login-wrapper">
+            <form class="login-form" action="/login" method="POST">
+                <h1 style="font-family: 'Chirp';">Selamat Datang</h1>
+                <p>Senang anda bersama kami!</p>
+
+                <label for="username">Email atau Username<span style="color: red;">*</span></label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password <span style="color: red;">*</span></label>
+                <input type="password" id="password" name="password" required>
+
+                <br>
+
+                <div class="pembungkus">
+                    <a href="/register">Daftar Sekarang!</a>
+                    <br>
+                    <a href="/lupasandi">Lupa Password?</a>
+                </div>
+
+                <button type="submit">Sign in</button>
+            </form>
+        </div>
+    </main>
+    </div>
+</body>
+</html>

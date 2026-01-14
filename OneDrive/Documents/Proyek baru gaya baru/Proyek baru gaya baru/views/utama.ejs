@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tugas Proyek</title>
+    </head>
+<body>
+    <style>
+        .wrapper {
+            width: 100%;
+            display: block;
+            max-width: none;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+            padding-left: 20px;
+            background-color: #ffffff;
+        }
+
+        .logo-container img{
+            padding-left: 92px;
+            height: 12vh;
+            margin: 0px;
+            width:auto;
+            display:block;
+        }
+
+        .title-container h1{
+            margin: 0;
+            font-size: 37px;
+            color: black;
+            font-family: 'Chirp';
+        }
+
+        .hamburger-container {
+            justify-content: center;
+        }
+
+        .hamburger-btn {
+            position: fixed;
+            top: 30px;
+            left: 70px;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1000;
+        }
+
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px; 
+            width: 250px;
+            height: 100vh;
+            background-color: #222;
+            color: white;
+            padding-top: 60px;
+            transition: left 0.3s ease;
+        }
+
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding-left: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+        padding: 15px 20px;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Chirp';
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 60px;
+        }
+
+        .sidebar.active ~ .hamburger-container .hamburger-btn {
+            display: none;
+        }
+
+        .section1 {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;    
+            justify-content: center; 
+            padding: 100px 20px;    
+            text-align: center;
+        }
+
+        .judul1 h1 {
+            font-family: sans-serif;
+            margin-bottom: 20px;  
+            font-size: 2.5rem;
+            color: #333;
+        }
+
+        .searchbar-container {
+            display: flex;            
+            justify-content: center;    
+            align-items: center;        
+            width: 100vh;               
+            margin-top: 20px;
+        }
+
+        .search-form {
+            width: 100%;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 4px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 5px 15px;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-input-wrapper:hover,
+        .search-input-wrapper:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-color: rgba(223,225,229,0);
+        }
+
+        .search-input-wrapper input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .search-icon { color: #9aa0a6; margin-right: 10px;}
+        .voice-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .menu-shortcuts {
+            display: flex;
+            justify-content: center;
+            gap: 15px; 
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;    
+            text-decoration: none;  
+            color: #333;           
+            transition: transform 0.2s;
+        }
+
+        .menu-item img {
+            width: 70px;           
+            height: 70px;
+            margin-bottom: 8px;    
+            object-fit: contain;
+        }
+
+        .menu-item span {
+            font-size: 14px;
+            font-weight: 500;
+            font-family: sans-serif;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px); 
+        }
+
+        p {
+            font-size: 15px;
+            padding-top: 10px;
+            font-family: 'Chirp';
+        }
+    </style>
+
+
+   <div class="wrapper">
+    <header>
+        <div class="hamburger-container">
+            <button class="hamburger-btn" id="toggleSidebar">☰</button>
+        </div>
+        <div class="logo-container">
+            <img src="/images/pprs.png" class alt="pepper">
+        </div>
+        <div class="title-container">
+            <h1>NewsPeppers</h1>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 style="font-family: 'Chirp';">Menu</h2>
+        </div>
+        <nav class="sidebar-nav"></nav>
+            <ul>
+            <% if (user) { %>
+                <li><a href="/settings">Settings</a></li>
+                <li><a href="/dashboard">Dashboard dan Histori</a></li>
+                <br>
+                <br>
+                <li><a href="/logout">Logout (<%= user.username %>)</a></li>
+            <% } else { %>
+                <li><a href="/login"><span style="font-family:'Chirp'">Login / Daftar</span></a></li>
+            <% } %>
+            </ul>
+        </nav>
+    </aside>
+
+    <section class="section1">
+        <div class="judul1">
+            <h1>Halo Pengguna!</h1>
+        </div>
+        <div class="searchbar-container">
+            <form action="/search" method="GET" class="search-form" style="position: relative;">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" name="q" id="searchInput" placeholder="Cari berita di sini..." aria-label="Search" autocomplete="off">
+                    <button type="submit" class="voice icon">🎤</button>
+                </div>
+        
+                <div id="searchResults" style="
+                    position: absolute; 
+                    top: 100%; 
+                    left: 0; 
+                    right: 0; 
+                    background: white; 
+                    border-radius: 0 0 20px 20px; 
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+                    z-index: 999; 
+                    max-height: 300px; 
+                    overflow-y: auto; 
+                    display: none; 
+                    text-align: left;
+                    border: 1px solid #dfe1e5;
+                    margin-top: -10px;">  
+                </div>
+            </form>
+        </div>
+        <p>Ayo lihat topik yang kami miliki!</p>
+        <div class="menu-shortcuts">
+            <a href="/politik" class="menu-item">
+                <img src="/menu-icon/politic.png" alt="Politik">
+                <span>Politik</span>
+            </a>
+            <a href="/olahraga" class="menu-item">
+                <img src="/menu-icon/sport.png" alt="Olahraga">
+                <span>Olahraga</span>
+            </a>
+            <a href="/ekonomi" class="menu-item">
+                <img src="/menu-icon/finance.png" alt="Ekonomi">
+                <span>Ekonomi</span>
+            </a>
+            <a href="/hiburan" class="menu-item">
+                <img src="/menu-icon/entertain.png" alt="Hiburan">
+                <span>Hiburan</span>
+            </a>
+        </div>
+    </section>
+   </div>
+
+   <script>
+    const toggleBtn = document.getElementById('toggleSidebar');
+    const sidebar = document.getElementById('sidebar');
+
+    toggleBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('active');
+        
+        if (sidebar.classList.contains('active')) {
+            console.log("Sidebar Aktif - Menyembunyikan Hamburger");
+            this.style.setProperty('display', 'none', 'important');
+        }
+    });
+
+    function closeSidebar() {
+        sidebar.classList.remove('active');
+        toggleBtn.style.display = 'block';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            closeSidebar();
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (sidebar.classList.contains('active')) {
+            if (!sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+                closeSidebar();
+            }
+        }
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    searchInput.addEventListener('input', function() {
+        const query = this.value.trim();
+        if (query.length < 1) {
+            searchResults.style.display = 'none';
+            return;
+        }
+
+        fetch(`/api/search?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+    searchResults.innerHTML = ''; 
+    if (data.length > 0) {
+        data.forEach(item => {
+            const resultItem = document.createElement('div');
+            resultItem.style.padding = '12px 20px';
+            resultItem.style.borderBottom = '1px solid #f1f1f1';
+            resultItem.style.cursor = 'pointer';
+            
+            resultItem.innerHTML = `
+                <div style="font-weight: bold; color: #333;">${item.judul}</div>
+                <div style="font-size: 12px; color: #ff4500;">Topik: ${item.kategori}</div>
+            `;
+
+            resultItem.onclick = () => {
+
+                if (item.link_berita && item.link_berita !== '') {
+                    window.open(item.link_berita, '_blank');
+                } else {
+                    window.location.href = `/${item.kategori.toLowerCase()}`;
+                }
+            };
+            searchResults.appendChild(resultItem);
+
+            });
+
+            searchResults.style.display = 'block';
+            }
+        });
+    });
+</script>
+</body>
+</html>

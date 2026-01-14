@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Upload Berita</title>
+    </head>
+<body>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            padding: 10px; 
+        }
+
+        .header-uploadBerita{
+            display: flex;
+            align-items: center;
+            padding: 20px 30px; 
+            border-bottom: 1px solid #eeeeee;
+            background-color: #ffffff;
+        }
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+       }
+
+        .back-icon {
+            width: 40px;
+            height: auto;
+            display: block;
+        }
+
+        .back-button h1 {
+            margin: 0;
+            padding: 0;
+            font-size: 28px;
+            line-height: 1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .upload-container {
+            max-width: 600px; 
+            margin: 0 auto; 
+            text-align: center; 
+        }
+        h1 { 
+            font-size: 24px; 
+            margin-bottom: 40px; 
+        }
+        
+        .input-field { 
+            width: 50vh; 
+            padding: 15px; 
+            border: 2px solid #000; 
+            border-radius: 30px; 
+            margin-bottom: 20px; 
+            font-size: 16px; 
+            outline: none; 
+            text-align: center; 
+        }
+        
+        .category-select { 
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid #000; 
+            border-radius: 30px; 
+            margin-bottom: 20px; 
+            background: white; 
+        }
+
+        .drop-zone { 
+            border: 2px solid #000; 
+            border-radius: 20px; 
+            padding: 40px; 
+            margin-top: 30px; 
+            cursor: pointer; 
+            position: relative; 
+        }
+        .drop-zone img { 
+            width: 50px; 
+            margin-bottom: 10px; 
+        }
+        .btn-submit { 
+            margin-top: 30px; 
+            padding: 15px 40px; 
+            background: #000; 
+            color: #fff; 
+            border-radius: 30px; 
+            border: none; 
+            cursor: pointer; 
+        }
+    </style>
+    <div class="header-uploadBerita">
+       <div class="back-button">
+                <a href="/dashboard" class="back-link">
+                    <img src="/menu-icon/back.png" alt="Kembali" class="back-icon">
+                </a>
+                <h1>Upload Berita</h1>
+            </div>
+    </div>
+
+    <div class="upload-container">
+        <h1>Ayo Upload Berita mu untuk di lihat banyak orang!</h1>
+
+        <form action="/proses-upload" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <input type="text" name="judul" class="input-field" placeholder="Masukkan Judul" required>
+            </div>
+
+            <div class="form-group">
+                <select name="kategori" class="input-field" required>
+                    <option value="" disabled selected>Pilih Kategori</option>
+                    <option value="politik">Politik</option>
+                    <option value="olahraga">Olahraga</option>
+                    <option value="ekonomi">Ekonomi</option>
+                    <option value="hiburan">Hiburan</option>
+                </select>
+                <select name="tipe_berita" class="input-field" required>
+                    <option value="" disabled selected>Pilih Tipe Berita</option>
+                    <option value="utama">Berita Utama (Headline)</option>
+                    <option value="biasa">Berita Harian (Biasa)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="url" name="link_berita" class="input-field" placeholder="Masukkan link berita">
+            </div>
+
+            <p class="separator">atau upload dengan cara di bawah</p>
+
+            <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+                <img src="/menu-icon/dropdown.png" alt="Upload Icon"> <p>Pilih atau jatuhkan file DOCX anda di sini</p>
+                <input type="file" id="fileInput" name="fileBerita" accept=".docx" style="display:none">
+            </div>
+
+            <button type="submit" class="btn-submit">Posting Berita</button>
+        </form>
+    </div>
+</body>
+</html>

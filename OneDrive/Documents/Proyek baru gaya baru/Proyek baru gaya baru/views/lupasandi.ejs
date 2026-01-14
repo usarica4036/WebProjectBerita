@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forget Password</title>
+</head>
+<body>
+    <style>
+        /* Gaya asli Anda tetap dipertahankan */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background-image: url(images/123121.jpg); background-size: cover; color: white; min-height: 100vh; display: flex; flex-direction: column; }
+        .wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+        header { padding: 40px 40px; display: flex; justify-content: space-between; }
+        .logo1 { padding: 10px 20px; display: flex; font-size: 15px; align-items: center; gap: 10px; }
+        main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding-top: 20px; }
+        .forget-wrapper { background-color: black; padding: 30px 40px; border-radius: 16px; box-shadow: 0 8px 20px rgba(255, 255, 255, 0.481); width: 90%; max-width: 400px; }
+        .forget-form h1 { text-align: center; font-size: 24px; margin-bottom: 10px; }
+        .forget-form p { text-align: center; font-size: 14px; margin-bottom: 20px; }
+        .forget-form label { display: block; margin-top: 12px; margin-bottom: 6px; font-size: 14px; color: #e6f1ff; }
+        .forget-form input { width: 100%; padding: 10px 12px; border: none; border-radius: 8px; margin-bottom: 10px; font-size: 14px; color: black; } /* Tambah warna hitam agar tulisan input terbaca */
+        .forget-form button { margin-top: 20px; width: 100%; padding: 12px; background-color: #8d9122; color: white; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; transition: background-color 0.3s; }
+        .forget-form button:hover { background-color: #a5be28; }
+        
+        /* Tambahan sedikit untuk pesan error/sukses jika ada */
+        .alert { padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; text-align: center; }
+        .error { background: #ff4d4d; color: white; }
+        .success { background: #8d9122; color: white; }
+    </style>
+
+    <div class="wrapper">
+        <header>
+            <div class="logo1"></div>
+        </header>
+        <main>
+            <div class="forget-wrapper">
+                <form action="/proses-lupa-sandi" method="POST" class="forget-form">
+                    <h1 style="font-family: 'Chirp';">Lupa password mu?</h1>
+                    <p>Tenang aja kami bisa bantu!</p>
+
+                    <% if (typeof pesan !== 'undefined' && pesan) { %>
+                        <div class="alert <%= tipe %>"><%= pesan %></div>
+                    <% } %>
+
+                    <label for="username">Masukkan username kamu <span style="color: red;">*</span></label>
+                    <input type="text" id="username" name="username" required>
+
+                    <label for="email">Masukkan email terdaftar <span style="color: red;">*</span></label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="newpassword">Masukkan password barumu <span style="color: red;">*</span></label>
+                    <input type="password" id="newpassword" name="passwordBaru" required> 
+
+                    <label for="confirmNewPassword">Konfirmasi password barumu <span style="color: red;">*</span></label>
+                    <input type="password" id="confirmNewPassword" name="konfirmasiPassword" required>
+
+                    <button type="submit">Ganti Password Sekarang</button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="/login" style="font-size: 13px; color: #8d9122; text-decoration: none; font-weight: bold;">Kembali ke Login</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

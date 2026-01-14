@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pencarian: <%= query %></title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h1 { text-align: center; }
+        .news-list { max-width: 800px; margin: auto; }
+        .news-item { margin: 15px 0; padding: 15px; border: 1px solid #ccc; border-radius: 10px; }
+        .news-item a { text-decoration: none; color: #333; font-size: 18px; font-weight: bold; }
+        .news-item p { margin: 5px 0 0 0; font-size: 14px; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Hasil Pencarian untuk: "<%= query %>"</h1>
+
+    <div class="news-list">
+    <% if (results && results.length > 0) { %>
+        <% results.forEach(news => { %>
+            <div class="news-item">
+                <a href="<%= news.link_berita %>" target="_blank" onclick="trackBaca('<%= news.id %>')">
+                    <%= news.judul %>
+                </a>
+                <p>
+                    Kategori: <%= news.kategori %> | 
+                    Tanggal: <%= news.tanggal ? new Date(news.tanggal).toLocaleDateString('id-ID') : 'N/A' %>
+                </p>
+            </div>
+        <% }) %> <% } else { %>
+        <p>Berita tidak ditemukan.</p>
+    <% } %>
+</div>
+
+    <script>
+        function trackBaca(idBerita) {
+            fetch('/api/track-baca', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ berita_id: idBerita })
+            });
+        }
+    </script>
+</body>
+</html>
